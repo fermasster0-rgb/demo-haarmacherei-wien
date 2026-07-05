@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salon Haarmacherei — Friseur &amp; Beauty in Wien-Währing</title>
+<meta name="description" content="Salon Haarmacherei in Wien-Währing: Schnitt, Coloration, Balayage, Styling und Beauty mit Handschrift. Jetzt Termin buchen – Kreuzgasse 83, 1180 Wien.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ─────────────────────────  TOKENS  ───────────────────────── */
+:root{
+  --puder:      #F3EAE4;   /* Grundton */
+  --porzellan:  #FBF7F4;   /* Karten, helle Flächen */
+  --espresso:   #211A16;   /* Text, dunkle Sektionen */
+  --lippenstift:#96424A;   /* Akzent, CTAs */
+  --lippen-dkl: #7C333A;   /* Akzent hover */
+  --messing:    #A98352;   /* Haarlinien, Details */
+  --messing-hell:#C9A97C;  /* Messing auf dunklem Grund */
+  --ink-soft:   #5C5049;   /* Fließtext gedämpft */
+
+  --font-display:"Bodoni Moda","Didot","Bodoni MT",Georgia,serif;
+  --font-body:"Jost","Futura","Century Gothic","Segoe UI",Arial,sans-serif;
+
+  --step-0: clamp(1rem, .96rem + .2vw, 1.125rem);
+  --step-1: clamp(1.15rem, 1.05rem + .5vw, 1.4rem);
+  --step-2: clamp(1.5rem, 1.3rem + 1vw, 2.1rem);
+  --step-3: clamp(2rem, 1.6rem + 2vw, 3.2rem);
+  --step-4: clamp(2.6rem, 1.9rem + 3.6vw, 4.6rem);
+  --step-5: clamp(3.1rem, 2.1rem + 5vw, 6rem);
+
+  --wrap: 1160px;
+  --pad-x: clamp(1.25rem, 4vw, 2.5rem);
+  --sec-y: clamp(4.5rem, 9vw, 7.5rem);
+  --arch: 999px 999px 14px 14px;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);   /* ruhig auslaufend, wirkt "von Hand" */
+}
+
+/* ─────────────────────────  BASIS  ───────────────────────── */
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+body{
+  font-family:var(--font-body);
+  font-size:var(--step-0);
+  font-weight:400;
+  line-height:1.65;
+  color:var(--espresso);
+  background:var(--puder);
+  -webkit-font-smoothing:antialiased;
+}
+/* feines Papierkorn – nimmt den Flächen das Sterile */
+body::after{
+  content:""; position:fixed; inset:0; z-index:1; pointer-events:none;
+  opacity:.042;
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="160" height="160" filter="url(%23n)"/></svg>');
+}
+img, video{ display:block; max-width:100%; height:auto; }
+a{ color:inherit; }
+ul{ list-style:none; }
+
+:focus-visible{
+  outline:3px solid var(--lippenstift);
+  outline-offset:3px;
+  border-radius:2px;
+}
+
+.skip-link{
+  position:absolute; left:-9999px; top:0; z-index:200;
+  background:var(--espresso); color:var(--porzellan);
+  padding:.75rem 1.25rem; font-weight:500; text-decoration:none;
+}
+.skip-link:focus-visible{ left:1rem; top:1rem; }
+
+.wrap{ max-width:var(--wrap); margin-inline:auto; padding-inline:var(--pad-x); }
+.section{ padding-block:var(--sec-y); }
+
+/* Typo-Rollen */
+.eyebrow{
+  font-size:.78rem; font-weight:600;
+  letter-spacing:.22em; text-transform:uppercase;
+  color:var(--messing);
+  display:flex; align-items:center; gap:.75rem;
+  margin-bottom:1.1rem;
+}
+.eyebrow::before{
+  content:""; width:26px; height:13px;
+  border:1.5px solid var(--messing); border-bottom:0;
+  border-radius:26px 26px 0 0;          /* kleiner Bogen als Auftakt */
+  transform:translateY(2px);
+}
+.eyebrow--center{ justify-content:center; }
+.eyebrow--light{ color:var(--messing-hell); }
+.eyebrow--light::before{ border-color:var(--messing-hell); }
+
+h1,h2,h3{ font-family:var(--font-display); font-weight:500; line-height:1.08; }
+h2{ font-size:var(--step-4); letter-spacing:-.01em; margin-bottom:1.25rem; }
+h2 em, h1 em{ font-style:italic; font-weight:400; color:var(--lippenstift); }
+.lede{ font-size:var(--step-1); font-weight:300; color:var(--ink-soft); max-width:56ch; }
+
+/* Buttons */
+.btn{
+  display:inline-flex; align-items:center; gap:.6rem;
+  font-size:.92rem; font-weight:600;
+  letter-spacing:.14em; text-transform:uppercase;
+  padding:1rem 1.9rem; border-radius:999px;
+  text-decoration:none; border:1.5px solid transparent;
+  transition:background-color .3s var(--ease-out), color .3s var(--ease-out),
+             border-color .3s var(--ease-out), transform .3s var(--ease-out),
+             box-shadow .3s var(--ease-out);
+}
+.btn--primary{ background:var(--lippenstift); color:#FFF6F1; }
+.btn--primary:hover{ background:var(--lippen-dkl); transform:translateY(-2px); box-shadow:0 10px 24px rgba(150,66,74,.28); }
+.btn--ghost{ border-color:var(--espresso); color:var(--espresso); background:transparent; }
+.btn--ghost:hover{ background:var(--espresso); color:var(--porzellan); transform:translateY(-2px); }
+.btn--light{ border-color:var(--messing-hell); color:var(--messing-hell); background:transparent; }
+.btn--light:hover{ background:var(--messing-hell); color:var(--espresso); transform:translateY(-2px); }
+.btn:active{ transform:translateY(0); }
+
+/* ─────────────────────────  HEADER / NAV  ───────────────────────── */
+.header{
+  position:sticky; top:0; z-index:100;
+  background:rgba(243,234,228,.9);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border-bottom:1px solid transparent;
+  transition:border-color .35s ease, box-shadow .35s ease;
+}
+.header.is-scrolled{
+  border-bottom-color:rgba(169,131,82,.35);
+  box-shadow:0 8px 30px rgba(33,26,22,.06);
+}
+.header__inner{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:1.5rem; min-height:76px;
+  transition:min-height .35s var(--ease-out);
+}
+.header.is-scrolled .header__inner{ min-height:64px; }
+.brand{ text-decoration:none; display:flex; align-items:baseline; gap:.55rem; }
+.brand__pre{
+  font-size:.72rem; font-weight:600; letter-spacing:.28em;
+  text-transform:uppercase; color:var(--messing);
+}
+.brand__name{
+  font-family:var(--font-display); font-style:italic; font-weight:500;
+  font-size:1.65rem; line-height:1; color:var(--espresso);
+}
+.nav{ display:flex; align-items:center; gap:2rem; }
+.nav a:not(.btn){
+  text-decoration:none; font-size:.92rem; font-weight:500;
+  letter-spacing:.06em; color:var(--espresso);
+  padding-block:.35rem; position:relative;
+}
+.nav a:not(.btn)::after{
+  content:""; position:absolute; left:0; bottom:0;
+  width:100%; height:1.5px; background:var(--lippenstift);
+  transform:scaleX(0); transform-origin:right;
+  transition:transform .35s var(--ease-out);
+}
+.nav a:not(.btn):hover::after{ transform:scaleX(1); transform-origin:left; }
+.nav .btn{ padding:.7rem 1.4rem; font-size:.8rem; }
+
+.nav-toggle{
+  display:none; background:none; border:0; cursor:pointer;
+  width:44px; height:44px; position:relative; z-index:110;
+}
+.nav-toggle span{
+  display:block; width:24px; height:2px; background:var(--espresso);
+  margin:5px auto; transition:transform .3s ease, opacity .3s ease;
+}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 840px){
+  .nav-toggle{ display:block; }
+  .nav{
+    position:fixed; inset:0; z-index:105;
+    flex-direction:column; justify-content:center; gap:1.8rem;
+    background:var(--puder);
+    opacity:0; visibility:hidden; transition:opacity .3s ease, visibility .3s ease;
+  }
+  .nav.is-open{ opacity:1; visibility:visible; }
+  .nav a:not(.btn){ font-size:1.35rem; font-weight:400; }
+}
+
+/* ─────────────────────────  HERO  ───────────────────────── */
+.hero{ overflow:hidden; }
+.hero__grid{
+  display:grid; grid-template-columns:1.05fr .95fr;
+  gap:clamp(2rem, 5vw, 4.5rem);
+  align-items:center;
+  padding-block:clamp(2.5rem, 6vw, 5rem) clamp(3.5rem, 7vw, 6rem);
+  min-height:calc(92vh - 76px);
+}
+.hero h1{ font-size:var(--step-5); letter-spacing:-.015em; margin-bottom:1.5rem; }
+.hero .lede{ margin-bottom:2.25rem; }
+.hero__ctas{ display:flex; flex-wrap:wrap; gap:1rem; margin-bottom:2.75rem; }
+.hero__meta{
+  display:flex; flex-wrap:wrap; gap:.6rem 2rem;
+  font-size:.9rem; color:var(--ink-soft);
+  border-top:1px solid rgba(169,131,82,.4);
+  padding-top:1.25rem; max-width:34rem;
+}
+.hero__meta strong{ font-weight:600; color:var(--espresso); }
+
+/* Lade-Choreografie: Zeilen steigen aus einer Maske, dann Bild, dann Rahmen */
+.hero h1 .line{ display:block; overflow:hidden; }
+.hero h1 .line > span{
+  display:inline-block;
+  transform:translateY(112%);
+  animation:lineUp 1s var(--ease-out) forwards;
+}
+.hero h1 .line:nth-child(2) > span{ animation-delay:.14s; }
+.hero .eyebrow, .hero .lede, .hero__ctas, .hero__meta{
+  opacity:0; animation:fadeUp .9s var(--ease-out) forwards;
+}
+.hero .eyebrow{ animation-delay:.05s; }
+.hero .lede{ animation-delay:.55s; }
+.hero__ctas{ animation-delay:.7s; }
+.hero__meta{ animation-delay:.85s; }
+@keyframes lineUp{ to{ transform:translateY(0); } }
+@keyframes fadeUp{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:translateY(0); } }
+
+/* gezeichnete Unterstreichung unter dem Akzentwort */
+.swash-wrap{ position:relative; white-space:nowrap; }
+.swash{
+  position:absolute; left:2%; right:2%; bottom:-.08em;
+  width:96%; height:auto; overflow:visible; pointer-events:none;
+}
+.swash path{
+  fill:none; stroke:currentColor; stroke-width:3.2; stroke-linecap:round;
+  stroke-dasharray:230; stroke-dashoffset:230;
+  animation:draw .9s ease-out 1.05s forwards;
+}
+@keyframes draw{ to{ stroke-dashoffset:0; } }
+
+/* Bogen-Vitrine: das Signature-Element */
+.arch-frame{ position:relative; justify-self:end; width:min(100%, 460px); }
+.arch-clip{
+  overflow:hidden; border-radius:var(--arch);
+  background-color:#D9C2B4;              /* Fallback hinter jedem Foto */
+}
+.arch-clip img{
+  width:100%; aspect-ratio:4/5.4; object-fit:cover;
+}
+.arch-frame::after{
+  content:""; position:absolute; inset:0; z-index:-1;
+  border:1.5px solid var(--messing);
+  border-radius:var(--arch);
+  transform:translate(18px, 18px);
+}
+.arch-frame--left::after{ transform:translate(-18px, 18px); }
+.arch-frame__tag{
+  position:absolute; left:-1.1rem; bottom:2.2rem;
+  background:var(--porzellan); color:var(--espresso);
+  font-size:.78rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase;
+  padding:.7rem 1.2rem; border-radius:999px;
+  box-shadow:0 12px 30px rgba(33,26,22,.14);
+  transform:rotate(-2deg);               /* leicht schief, wie angesteckt */
+}
+.arch-frame__tag em{
+  font-family:var(--font-display); font-size:1.05rem;
+  letter-spacing:0; text-transform:none; color:var(--lippenstift);
+}
+
+/* Hero-Bild: eigene Lade-Sequenz */
+.hero .arch-clip img{
+  transform:scale(1.14); opacity:0;
+  animation:imgIn 1.5s var(--ease-out) .35s forwards;
+}
+.hero .arch-frame::after{
+  opacity:0; transform:translate(6px, 6px);
+  animation:frameIn 1s var(--ease-out) 1s forwards;
+}
+.hero .arch-frame__tag{
+  opacity:0; animation:tagIn .7s var(--ease-out) 1.35s forwards;
+}
+@keyframes imgIn{ to{ transform:scale(1); opacity:1; } }
+@keyframes frameIn{ to{ opacity:1; transform:translate(18px, 18px); } }
+@keyframes tagIn{ from{ opacity:0; transform:rotate(-2deg) translateY(10px); } to{ opacity:1; transform:rotate(-2deg) translateY(0); } }
+
+@media (max-width: 840px){
+  .hero__grid{ grid-template-columns:1fr; min-height:0; }
+  .arch-frame{ justify-self:center; width:min(100%, 380px); }
+  .arch-clip img{ aspect-ratio:4/4.6; }
+}
+
+/* ─────────────────────────  LAUFBAND  ───────────────────────── */
+.marquee{
+  background:var(--espresso); color:var(--messing-hell);
+  overflow:hidden; padding-block:1.05rem;
+  border-block:1px solid rgba(201,169,124,.25);
+}
+.marquee__track{
+  display:flex; gap:3.5rem; width:max-content;
+  animation:marquee 36s linear infinite;
+}
+.marquee ul{ display:flex; gap:3.5rem; flex-shrink:0; }
+.marquee li{
+  font-size:.85rem; font-weight:500; letter-spacing:.24em; text-transform:uppercase;
+  white-space:nowrap; display:flex; align-items:center; gap:3.5rem;
+}
+.marquee li::after{
+  content:""; width:7px; height:7px; border-radius:50%;
+  background:var(--lippenstift); flex-shrink:0;
+}
+@keyframes marquee{ to{ transform:translateX(-50%); } }
+
+/* ─────────────────────────  INTRO  ───────────────────────── */
+.intro__grid{
+  display:grid; grid-template-columns:.85fr 1.15fr;
+  gap:clamp(2.5rem, 6vw, 5.5rem); align-items:center;
+}
+.intro .arch-frame{ justify-self:start; width:min(100%, 400px); }
+.intro .arch-clip img{ aspect-ratio:4/5; }
+.intro p + p{ margin-top:1.1rem; }
+.intro__body p{ color:var(--ink-soft); max-width:58ch; }
+.intro__body p strong{ color:var(--espresso); font-weight:500; }
+.intro__facts{
+  display:flex; flex-wrap:wrap; gap:2.5rem;
+  margin-top:2.25rem; padding-top:1.75rem;
+  border-top:1px solid rgba(169,131,82,.4);
+}
+.intro__facts div{ min-width:7rem; }
+.intro__facts .num{
+  font-family:var(--font-display); font-size:var(--step-3);
+  line-height:1; color:var(--lippenstift);
+}
+.intro__facts .lbl{
+  font-size:.78rem; font-weight:600; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--ink-soft); margin-top:.4rem;
+}
+@media (max-width: 840px){
+  .intro__grid{ grid-template-columns:1fr; }
+  .intro .arch-frame{ justify-self:center; order:2; margin-top:1rem; }
+}
+
+/* ─────────────────────────  PREISE: KAFFEEHAUS-KARTE  ───────────────────────── */
+.prices{ background:var(--porzellan); }
+.prices__head{ text-align:center; max-width:44rem; margin-inline:auto; margin-bottom:3.5rem; }
+.prices__head .lede{ margin-inline:auto; }
+.karte{
+  background:var(--puder);
+  border:1px solid rgba(169,131,82,.5);
+  outline:1px solid rgba(169,131,82,.5);
+  outline-offset:6px;                    /* doppelte Linie wie eine Kaffeehaus-Karte */
+  border-radius:4px;
+  padding:clamp(1.75rem, 5vw, 4rem);
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:clamp(2.25rem, 5vw, 4rem) clamp(2.5rem, 6vw, 5.5rem);
+}
+.karte h3{
+  font-size:var(--step-2); font-style:italic; font-weight:500;
+  color:var(--espresso); margin-bottom:.35rem;
+}
+.karte__sub{
+  font-size:.78rem; font-weight:600; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--messing); margin-bottom:1.4rem;
+}
+.price-row{
+  display:flex; align-items:baseline; gap:.75rem;
+  padding:.55rem .4rem; margin-inline:-.4rem;
+  font-size:.98rem; border-radius:6px;
+  transition:background-color .3s ease;
+}
+.price-row:hover{ background:rgba(251,247,244,.9); }
+.price-row .dots{
+  flex:1; border-bottom:1.5px dotted rgba(169,131,82,.7);
+  transform:translateY(-4px);
+}
+.price-row .amt{ font-weight:600; white-space:nowrap; transition:color .3s ease; }
+.price-row:hover .amt{ color:var(--lippenstift); }
+.prices__note{
+  text-align:center; margin-top:2.5rem;
+  font-size:.9rem; color:var(--ink-soft); font-weight:300;
+}
+@media (max-width: 720px){
+  .karte{ grid-template-columns:1fr; }
+}
+
+/* ─────────────────────────  EDITORIAL-MOMENT  ───────────────────────── */
+.editorial{
+  background:var(--espresso); color:var(--porzellan);
+  position:relative; isolation:isolate; overflow:hidden;
+}
+.editorial__img{
+  position:absolute; inset:0; z-index:-1;
+  background-color:#3A322C;              /* Fallback */
+}
+.editorial__img img{
+  width:100%; height:100%; object-fit:cover; object-position:center 30%;
+  opacity:.4; filter:grayscale(1);
+  animation:slowZoom 22s ease-in-out infinite alternate;   /* kaum merklich, wie Atem */
+}
+@keyframes slowZoom{ from{ transform:scale(1); } to{ transform:scale(1.07); } }
+.editorial__inner{
+  min-height:70vh; display:flex; flex-direction:column;
+  justify-content:center; align-items:center; text-align:center;
+  padding-block:var(--sec-y);
+}
+.editorial blockquote{
+  font-family:var(--font-display); font-style:italic; font-weight:400;
+  font-size:var(--step-4); line-height:1.2; letter-spacing:-.01em;
+  max-width:20ch; margin-bottom:1.75rem;
+}
+.editorial blockquote::before{ content:"„"; color:var(--messing-hell); }
+.editorial blockquote::after{ content:"“"; color:var(--messing-hell); }
+.editorial figcaption{
+  font-size:.82rem; font-weight:600; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--messing-hell);
+}
+
+/* ─────────────────────────  SALONFILM  ───────────────────────── */
+.film__head{ text-align:center; max-width:44rem; margin-inline:auto; margin-bottom:3rem; }
+.film__head .lede{ margin-inline:auto; }
+.film__frame{
+  position:relative; overflow:hidden;
+  border-radius:18px;
+  background-color:#CDB6A6;              /* Fallback hinter Poster/Video */
+  box-shadow:0 30px 70px rgba(33,26,22,.18);
+}
+.film__frame::before{
+  content:""; position:absolute; inset:0; z-index:3; pointer-events:none;
+  border:1px solid rgba(251,247,244,.35); border-radius:18px;
+}
+.film__video{ width:100%; aspect-ratio:16/9; object-fit:cover; }
+.film__play{
+  position:absolute; inset:0; z-index:4;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(33,26,22,.18); border:0; cursor:pointer; width:100%;
+  transition:background-color .35s ease, opacity .35s ease;
+}
+.film__play:hover{ background:rgba(33,26,22,.32); }
+.film__play .disc{
+  width:clamp(64px, 9vw, 88px); aspect-ratio:1; border-radius:50%;
+  background:var(--porzellan); color:var(--lippenstift);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 16px 40px rgba(33,26,22,.35);
+  transition:transform .35s var(--ease-out);
+}
+.film__play:hover .disc{ transform:scale(1.08); }
+.film__play svg{ width:34%; height:auto; transform:translateX(6%); }
+.film__play.is-playing{ opacity:0; }
+.film__play.is-playing:hover, .film__play.is-playing:focus-visible{ opacity:1; background:rgba(33,26,22,.2); }
+.film__badge{
+  position:absolute; left:50%; bottom:1.25rem; transform:translateX(-50%);
+  z-index:5; width:max-content; max-width:calc(100% - 2rem);
+  background:rgba(251,247,244,.94); color:var(--espresso);
+  font-size:.82rem; font-weight:500;
+  padding:.6rem 1.2rem; border-radius:999px;
+  box-shadow:0 10px 26px rgba(33,26,22,.2);
+  display:flex; align-items:center; gap:.55rem;
+}
+.film__badge::before{ content:"✳"; color:var(--lippenstift); }
+.film__badge[hidden]{ display:none; }
+
+/* ─────────────────────────  GALERIE  ───────────────────────── */
+.gallery__head{ max-width:44rem; margin-bottom:1rem; }
+.gallery__hint{
+  display:inline-flex; align-items:center; gap:.6rem;
+  font-size:.85rem; color:var(--ink-soft);
+  background:var(--porzellan); border:1px solid rgba(169,131,82,.4);
+  border-radius:999px; padding:.5rem 1.1rem; margin-bottom:2.75rem;
+}
+.gallery__hint::before{ content:"✳"; color:var(--lippenstift); }
+.gallery__grid{
+  display:grid; grid-template-columns:repeat(3, 1fr);
+  gap:clamp(1rem, 2.5vw, 1.75rem);
+}
+.tile{ position:relative; overflow:hidden; border-radius:14px; }
+.tile--arch{ border-radius:var(--arch); }
+.tile--wide{ grid-column:span 2; }
+.tile img{
+  width:100%; height:100%; object-fit:cover; aspect-ratio:3/4;
+  background-color:#CDB6A6;              /* Fallback */
+  transition:transform .7s var(--ease-out);
+}
+.tile--wide img{ aspect-ratio:auto; }
+.tile:hover img{ transform:scale(1.045); }
+.tile figcaption{
+  position:absolute; left:0; right:0; bottom:0; z-index:2;
+  padding:2.5rem 1.25rem .9rem;
+  font-size:.8rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+  color:#FFF6F1; text-align:center;
+  background:linear-gradient(to top, rgba(33,26,22,.72), transparent);
+  transform:translateY(6px); opacity:.85;
+  transition:transform .5s var(--ease-out), opacity .5s var(--ease-out);
+}
+.tile:hover figcaption{ transform:translateY(0); opacity:1; }
+@media (max-width: 720px){
+  .gallery__grid{ grid-template-columns:repeat(2, 1fr); }
+}
+@media (max-width: 460px){
+  .gallery__grid{ grid-template-columns:1fr; }
+  .tile--wide{ grid-column:auto; }
+  .tile img{ aspect-ratio:4/4.2; }
+  .tile--wide img{ aspect-ratio:16/10; }
+}
+
+/* ─────────────────────────  ÜBER DEN SALON  ───────────────────────── */
+.about{ background:var(--porzellan); }
+.about__grid{
+  display:grid; grid-template-columns:1.1fr .9fr;
+  gap:clamp(2.5rem, 6vw, 5.5rem); align-items:center;
+}
+.about p{ color:var(--ink-soft); max-width:56ch; }
+.about p + p{ margin-top:1.1rem; }
+.about p strong{ color:var(--espresso); font-weight:500; }
+.about .arch-frame{ justify-self:end; width:min(100%, 420px); }
+.about .arch-clip img{ aspect-ratio:4/5; }
+.about__list{ margin-top:2rem; display:grid; gap:.9rem; }
+.about__list li{ display:flex; gap:.9rem; align-items:baseline; font-size:.98rem; }
+.about__list li::before{
+  content:""; width:18px; height:9px; flex-shrink:0;
+  border:1.5px solid var(--lippenstift); border-bottom:0;
+  border-radius:18px 18px 0 0; transform:translateY(-1px);
+}
+@media (max-width: 840px){
+  .about__grid{ grid-template-columns:1fr; }
+  .about .arch-frame{ justify-self:center; }
+}
+
+/* ─────────────────────────  BEWERTUNGEN  ───────────────────────── */
+.reviews__head{ text-align:center; max-width:40rem; margin-inline:auto; margin-bottom:3.25rem; }
+.reviews__grid{
+  display:grid; grid-template-columns:repeat(3, 1fr);
+  gap:clamp(1.25rem, 3vw, 2rem);
+}
+.review{
+  background:var(--porzellan);
+  border:1px solid rgba(169,131,82,.35);
+  border-radius:14px 14px 60px 14px;
+  padding:2rem 1.75rem 1.75rem;
+  display:flex; flex-direction:column;
+  transition:transform .45s var(--ease-out), box-shadow .45s var(--ease-out);
+}
+.review:hover{ transform:translateY(-5px); box-shadow:0 22px 45px rgba(33,26,22,.1); }
+.review__stars{ color:var(--messing); letter-spacing:.25em; font-size:.9rem; margin-bottom:1.1rem; }
+.review blockquote{
+  font-family:var(--font-display); font-size:1.18rem; font-weight:400;
+  line-height:1.42; flex:1; margin-bottom:1.5rem;
+}
+.review footer{ font-size:.85rem; color:var(--ink-soft); }
+.review footer strong{ color:var(--espresso); font-weight:600; display:block; }
+@media (max-width: 840px){
+  .reviews__grid{ grid-template-columns:1fr; max-width:34rem; margin-inline:auto; }
+}
+
+/* ─────────────────────────  KONTAKT  ───────────────────────── */
+.contact{ background:var(--porzellan); }
+.contact__grid{
+  display:grid; grid-template-columns:1.05fr .95fr;
+  gap:clamp(2.5rem, 6vw, 5rem); align-items:start;
+}
+.contact__item{ padding-block:1.4rem; border-top:1px solid rgba(169,131,82,.4); }
+.contact__item:first-of-type{ margin-top:1.5rem; }
+.contact__lbl{
+  font-size:.78rem; font-weight:600; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--messing); margin-bottom:.35rem;
+}
+.contact__val{
+  font-family:var(--font-display); font-size:var(--step-2);
+  font-weight:500; line-height:1.25;
+}
+.contact__val a{ text-decoration:none; transition:color .3s ease; }
+.contact__val a:hover{ color:var(--lippenstift); }
+.contact__sub{ font-size:.9rem; color:var(--ink-soft); margin-top:.4rem; font-weight:300; }
+.contact__sub a{ color:var(--lippenstift); }
+
+.hours-card{
+  background:var(--espresso); color:var(--porzellan);
+  border-radius:14px 14px 90px 14px;
+  padding:clamp(1.75rem, 4vw, 2.75rem);
+}
+.hours-card h3{ font-size:var(--step-2); font-style:italic; margin-bottom:1.5rem; }
+.hours{ width:100%; border-collapse:collapse; }
+.hours th, .hours td{
+  text-align:left; padding-block:.7rem;
+  border-bottom:1px solid rgba(201,169,124,.25);
+  font-weight:400; font-size:.98rem;
+}
+.hours td{ text-align:right; white-space:nowrap; }
+.hours .closed td{ color:rgba(251,247,244,.55); font-style:italic; }
+.hours tr:last-child th, .hours tr:last-child td{ border-bottom:0; }
+.hours-card .btn{ margin-top:1.75rem; width:100%; justify-content:center; }
+.hours-card .note{
+  margin-top:1.1rem; font-size:.85rem; font-weight:300;
+  color:rgba(251,247,244,.7); text-align:center;
+}
+@media (max-width: 840px){
+  .contact__grid{ grid-template-columns:1fr; }
+}
+
+/* ─────────────────────────  FOOTER  ───────────────────────── */
+.footer{
+  background:var(--espresso); color:rgba(251,247,244,.75);
+  padding-block:3.25rem 2.25rem;
+}
+.footer__top{
+  display:flex; flex-wrap:wrap; gap:1.5rem 3rem;
+  align-items:baseline; justify-content:space-between;
+  padding-bottom:2rem; margin-bottom:2rem;
+  border-bottom:1px solid rgba(201,169,124,.25);
+}
+.footer .brand__name{ color:var(--porzellan); }
+.footer__links{ display:flex; flex-wrap:wrap; gap:1.75rem; }
+.footer__links a{ text-decoration:none; font-size:.9rem; }
+.footer__links a:hover{ color:var(--messing-hell); }
+.footer__meta{
+  display:flex; flex-wrap:wrap; gap:.5rem 2.5rem;
+  font-size:.83rem; font-weight:300; color:rgba(251,247,244,.55);
+}
+.footer__meta a{ color:inherit; }
+
+/* ─────────────────────────  SCROLL-REVEAL  ───────────────────────── */
+.reveal{
+  opacity:0; transform:translateY(22px);
+  transition:opacity .85s var(--ease-out), transform .85s var(--ease-out);
+}
+.reveal--soft{ transform:none; }                    /* nur einblenden */
+.reveal-img .arch-clip img{ transform:scale(1.07); transition:transform 1.2s var(--ease-out); }
+.reveal.is-in{ opacity:1; transform:none; }
+.reveal-img.is-in .arch-clip img{ transform:scale(1); }
+.reveal--d1{ transition-delay:.12s; }
+.reveal--d2{ transition-delay:.24s; }
+
+/* ─────────────────────────  REDUZIERTE BEWEGUNG  ───────────────────────── */
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *, *::before, *::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+  .hero h1 .line > span{ transform:none; animation:none; }
+  .hero .eyebrow, .hero .lede, .hero__ctas, .hero__meta{ opacity:1; animation:none; }
+  .hero .arch-clip img{ transform:none; opacity:1; animation:none; }
+  .hero .arch-frame::after{ opacity:1; transform:translate(18px,18px); animation:none; }
+  .hero .arch-frame__tag{ opacity:1; animation:none; }
+  .swash path{ stroke-dashoffset:0; animation:none; }
+  .marquee__track{ animation:none; width:auto; justify-content:center; }
+  .marquee ul{ flex-wrap:wrap; justify-content:center; row-gap:.5rem; }
+  .marquee ul + ul{ display:none; }                 /* Duplikat nur für die Animation nötig */
+  .editorial__img img{ animation:none; }
+  .reveal, .reveal-img .arch-clip img{ opacity:1; transform:none; transition:none; }
+  .tile:hover img, .btn:hover, .review:hover{ transform:none; }
+}
+</style>
+</head>
+
+<body id="top">
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<!-- ═══ NAVIGATION ═══ -->
+<header class="header" id="header">
+  <div class="wrap header__inner">
+    <a class="brand" href="#top" aria-label="Salon Haarmacherei – zur Startseite">
+      <span class="brand__pre">Salon</span><span class="brand__name">Haarmacherei</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Menü öffnen">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="nav" aria-label="Hauptnavigation">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#film">Salonfilm</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#salon">Der Salon</a>
+      <a href="#kontakt">Kontakt</a>
+      <!-- ANPASSEN: Telefon-Link -->
+      <a class="btn btn--primary" href="mailto:office@haarmacherei.at">Termin buchen</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="eyebrow">Friseur &amp; Beauty · Wien-Währing</p>
+        <h1>
+          <span class="line"><span>Gutes Haar ist</span></span>
+          <span class="line"><span><em class="swash-wrap">kein Zufall.<svg class="swash" viewBox="0 0 220 14" aria-hidden="true"><path d="M4 9 C 58 12.5, 118 3.5, 162 6 S 208 8.5, 216 6.5"/></svg></em></span></span>
+        </h1>
+        <p class="lede">Schnitt, Farbe und Pflege mit Handschrift – seit 2014 in Währing. Wir nehmen uns Zeit für Ihr Haar, damit es nicht nur heute sitzt, sondern auch in sechs Wochen noch.</p>
+        <div class="hero__ctas">
+          <!-- ANPASSEN: Telefon-Link -->
+          <a class="btn btn--primary" href="mailto:office@haarmacherei.at">Termin buchen</a>
+          <a class="btn btn--ghost" href="#leistungen">Leistungen &amp; Preise</a>
+        </div>
+        <p class="hero__meta">
+          <!-- ANPASSEN: Adresse + Öffnungszeiten-Kurzfassung -->
+          <span><strong>Kreuzgasse 83,</strong> 1180 Wien</span>
+          <span><strong>Di–Fr</strong> 9–19 Uhr · <strong>Sa</strong> 9–15 Uhr</span>
+        </p>
+      </div>
+      <div class="arch-frame">
+        <div class="arch-clip">
+          <img src="https://images.unsplash.com/photo-1554519934-e32b1629d9ee?w=900&q=80&auto=format&fit=crop"
+               alt="Frisch gestyltes, helles Balayage-Haar im Salon" width="900" height="1215"
+               fetchpriority="high">
+        </div>
+        <p class="arch-frame__tag">Coloration · <em>Balayage</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ LAUFBAND ═══ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <ul>
+        <li>Cut &amp; Finish</li><li>Balayage</li><li>Coloration</li><li>Herren &amp; Bart</li>
+        <li>Braut-Styling</li><li>Olaplex-Pflege</li><li>Brauen &amp; Wimpern</li><li>Make-up</li>
+      </ul>
+      <ul>
+        <li>Cut &amp; Finish</li><li>Balayage</li><li>Coloration</li><li>Herren &amp; Bart</li>
+        <li>Braut-Styling</li><li>Olaplex-Pflege</li><li>Brauen &amp; Wimpern</li><li>Make-up</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ═══ INTRO / WILLKOMMEN ═══ -->
+  <section class="section intro">
+    <div class="wrap intro__grid">
+      <div class="arch-frame arch-frame--left reveal reveal-img">
+        <div class="arch-clip">
+          <img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=800&q=80&auto=format&fit=crop"
+               alt="Entspannende Haarwäsche am Waschbecken" width="800" height="1000" loading="lazy">
+        </div>
+      </div>
+      <div class="intro__body reveal reveal--d1">
+        <p class="eyebrow">Willkommen</p>
+        <h2>Ein Grätzl-Salon mit <em>Anspruch.</em></h2>
+        <p>Zwischen Kutschkermarkt und Türkenschanzpark, drei Gehminuten vom Aumannplatz: <strong>Salon Haarmacherei</strong> ist der Ort in Währing, an dem eine Stunde für Sie reserviert ist – nicht bloß ein Sessel.</p>
+        <p>Jeder Termin beginnt bei uns mit einer ehrlichen Beratung: Haarstruktur, Alltag, Pflegeaufwand. Erst dann fällt die Schere. Wir arbeiten mit <strong>Davines und Olaplex</strong>, färben schonend und sagen auch einmal Nein, wenn ein Wunsch dem Haar schaden würde.</p>
+        <div class="intro__facts">
+          <div><p class="num">10+</p><p class="lbl">Jahre in Währing</p></div>
+          <div><p class="num">6</p><p class="lbl">Stylist:innen</p></div>
+          <div><p class="num">4,9</p><p class="lbl">★ auf Google</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ LEISTUNGEN & PREISE ═══ -->
+  <section class="section prices" id="leistungen">
+    <div class="wrap">
+      <div class="prices__head reveal">
+        <p class="eyebrow eyebrow--center">Leistungen &amp; Preise</p>
+        <h2>Unsere <em>Karte.</em></h2>
+        <p class="lede">Aufgebaut wie im Kaffeehaus: klar, ehrlich, ohne Kleingedrucktes. Der genaue Preis richtet sich nach Haarlänge und Aufwand – wir besprechen ihn vor dem ersten Handgriff.</p>
+      </div>
+
+      <div class="karte reveal reveal--d1">
+        <div>
+          <h3>Damen</h3>
+          <p class="karte__sub">Schnitt &amp; Styling</p>
+          <div class="price-row"><span>Schnitt, Waschen &amp; Finish</span><span class="dots"></span><span class="amt">ab 58&nbsp;€</span></div>
+          <div class="price-row"><span>Waschen &amp; Föhnen</span><span class="dots"></span><span class="amt">ab 39&nbsp;€</span></div>
+          <div class="price-row"><span>Langhaar-Styling</span><span class="dots"></span><span class="amt">ab 45&nbsp;€</span></div>
+          <div class="price-row"><span>Braut- &amp; Hochsteckfrisur</span><span class="dots"></span><span class="amt">ab 120&nbsp;€</span></div>
+        </div>
+        <div>
+          <h3>Herren</h3>
+          <p class="karte__sub">Schnitt &amp; Bart</p>
+          <div class="price-row"><span>Herrenschnitt</span><span class="dots"></span><span class="amt">ab 34&nbsp;€</span></div>
+          <div class="price-row"><span>Schnitt &amp; Bartpflege</span><span class="dots"></span><span class="amt">ab 52&nbsp;€</span></div>
+          <div class="price-row"><span>Bart-Contouring</span><span class="dots"></span><span class="amt">ab 24&nbsp;€</span></div>
+          <div class="price-row"><span>Grauabdeckung</span><span class="dots"></span><span class="amt">ab 28&nbsp;€</span></div>
+        </div>
+        <div>
+          <h3>Coloration</h3>
+          <p class="karte__sub">Farbe &amp; Glanz</p>
+          <div class="price-row"><span>Balayage / Foilyage</span><span class="dots"></span><span class="amt">ab 140&nbsp;€</span></div>
+          <div class="price-row"><span>Strähnen-Paket</span><span class="dots"></span><span class="amt">ab 110&nbsp;€</span></div>
+          <div class="price-row"><span>Komplettfärbung</span><span class="dots"></span><span class="amt">ab 85&nbsp;€</span></div>
+          <div class="price-row"><span>Ansatzfarbe</span><span class="dots"></span><span class="amt">ab 55&nbsp;€</span></div>
+          <div class="price-row"><span>Glossing / Glanz-Kur</span><span class="dots"></span><span class="amt">ab 35&nbsp;€</span></div>
+        </div>
+        <div>
+          <h3>Beauty</h3>
+          <p class="karte__sub">Brauen, Wimpern &amp; mehr</p>
+          <div class="price-row"><span>Augenbrauen formen</span><span class="dots"></span><span class="amt">ab 18&nbsp;€</span></div>
+          <div class="price-row"><span>Brauen &amp; Wimpern färben</span><span class="dots"></span><span class="amt">ab 25&nbsp;€</span></div>
+          <div class="price-row"><span>Make-up (Anlass)</span><span class="dots"></span><span class="amt">ab 55&nbsp;€</span></div>
+          <div class="price-row"><span>Olaplex- / Kopfhaut-Treatment</span><span class="dots"></span><span class="amt">ab 30&nbsp;€</span></div>
+        </div>
+      </div>
+
+      <p class="prices__note">Alle Angaben sind Ab-Preise inkl. USt. · Terminvereinbarung telefonisch oder per E-Mail · Bei Verhinderung bitten wir um Absage bis 24&nbsp;Stunden vorher.</p>
+    </div>
+  </section>
+
+  <!-- ═══ EDITORIAL-MOMENT ═══ -->
+  <section class="editorial">
+    <div class="editorial__img">
+      <img src="https://images.unsplash.com/photo-1574015974293-817f0ebebb74?w=1600&q=80&auto=format&fit=crop"
+           alt="" role="presentation" loading="lazy">
+    </div>
+    <figure class="wrap editorial__inner reveal reveal--soft">
+      <blockquote>Ein guter Schnitt sieht auch nach sechs Wochen noch nach Absicht aus.</blockquote>
+      <figcaption>Unser Maßstab — Salon Haarmacherei</figcaption>
+    </figure>
+  </section>
+
+  <!-- ═══ SALONFILM ═══ -->
+  <section class="section film" id="film">
+    <div class="wrap">
+      <div class="film__head reveal">
+        <p class="eyebrow eyebrow--center">Salonfilm</p>
+        <h2>Ein Blick <em>hinein.</em></h2>
+        <p class="lede">Zwanzig Sekunden Salon: Licht, Handgriffe, Atmosphäre. Mehr braucht es nicht, um zu wissen, ob man sich wohlfühlen wird.</p>
+      </div>
+      <div class="film__frame reveal reveal--d1">
+        <!-- ANPASSEN: Salonfilm – die folgende Zeile in das <video>-Tag einfügen:
+             <source src="salonfilm.mp4" type="video/mp4">
+             Ohne Quelle zeigt das Modul automatisch das Poster mit Hinweis.  -->
+        <video class="film__video" id="salonVideo" playsinline muted loop preload="none"
+               poster="https://images.unsplash.com/photo-1560869713-7d0a29430803?w=1600&q=80&auto=format&fit=crop">
+        </video>
+        <button class="film__play" id="filmPlay" hidden aria-label="Salonfilm abspielen">
+          <span class="disc" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>
+          </span>
+        </button>
+        <p class="film__badge" id="filmBadge">Platzhalter-Bild – hier läuft in der fertigen Version Ihr Salonfilm.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GALERIE ═══ -->
+  <section class="section" id="galerie">
+    <div class="wrap">
+      <div class="gallery__head reveal">
+        <p class="eyebrow">Einblicke</p>
+        <h2>Aus dem <em>Salon.</em></h2>
+      </div>
+      <p class="gallery__hint reveal">Hinweis: Die Galerie zeigt noch Beispielbilder – in der fertigen Version stehen hier echte Fotos aus Ihrem Salon.</p>
+      <div class="gallery__grid">
+        <figure class="tile tile--wide reveal">
+          <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=1200&q=80&auto=format&fit=crop"
+               alt="Föhnstyling mit Rundbürste" width="1200" height="800" loading="lazy">
+          <figcaption>Cut &amp; Finish</figcaption>
+        </figure>
+        <figure class="tile tile--arch reveal reveal--d1">
+          <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=700&q=80&auto=format&fit=crop"
+               alt="Barbier föhnt einem Kunden die Haare" width="700" height="933" loading="lazy">
+          <figcaption>Herren</figcaption>
+        </figure>
+        <figure class="tile reveal">
+          <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=700&q=80&auto=format&fit=crop"
+               alt="Salon-Interieur mit rosafarbenen Stühlen" width="700" height="933" loading="lazy">
+          <figcaption>Der Salon</figcaption>
+        </figure>
+        <figure class="tile tile--arch reveal reveal--d1">
+          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&q=80&auto=format&fit=crop"
+               alt="Bartpflege beim Barbier" width="700" height="933" loading="lazy">
+          <figcaption>Bart</figcaption>
+        </figure>
+        <figure class="tile reveal reveal--d2">
+          <img src="https://images.unsplash.com/photo-1595475884562-073c30d45670?w=700&q=80&auto=format&fit=crop"
+               alt="Bürsten und Styling-Werkzeuge auf weißem Grund" width="700" height="933" loading="lazy">
+          <figcaption>Werkzeug</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ÜBER DEN SALON ═══ -->
+  <section class="section about" id="salon">
+    <div class="wrap about__grid">
+      <div class="reveal">
+        <p class="eyebrow">Der Salon</p>
+        <h2>Handwerk, das man <em>sieht.</em></h2>
+        <p>Sechs Stylist:innen, ein Anspruch: Frisuren, die zum Leben passen – nicht nur zum Foto danach. Unser Team bildet sich mehrmals im Jahr weiter, von Schnitt-Techniken bis zu schonender Blondierung, damit Sie in Währing bekommen, wofür andere in die Innenstadt fahren.</p>
+        <p>Der Salon selbst: dunkle Wände, runde Spiegel, warmes Licht – und ein <strong>Melange-Angebot, das den Namen verdient.</strong> Wer früher dran ist, wartet bei uns gern.</p>
+        <ul class="about__list">
+          <li>Ehrliche Beratung vor jedem ersten Handgriff</li>
+          <li>Davines &amp; Olaplex – schonende, geprüfte Produkte</li>
+          <li>Barrierefreier Zugang, Termine auch nach 18 Uhr</li>
+          <li>Gut erreichbar: Linien 40/41 (Aumannplatz), U6 Volksoper</li>
+        </ul>
+      </div>
+      <div class="arch-frame reveal reveal--d1 reveal-img">
+        <div class="arch-clip">
+          <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=800&q=80&auto=format&fit=crop"
+               alt="Salon-Interieur mit schwarzer Wand und runden Spiegeln" width="800" height="1000" loading="lazy">
+        </div>
+        <p class="arch-frame__tag">Kreuzgasse · <em>Währing</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ BEWERTUNGEN ═══ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="reviews__head reveal">
+        <p class="eyebrow eyebrow--center">Bewertungen</p>
+        <h2>Was Währing <em>sagt.</em></h2>
+      </div>
+      <div class="reviews__grid">
+        <article class="review reveal">
+          <p class="review__stars" aria-label="5 von 5 Sternen">★★★★★</p>
+          <blockquote>Endlich ein Salon, der zuhört. Meine Balayage sieht nach acht Wochen noch aus wie frisch gemacht – und der Ansatz wächst weich heraus statt mit Kante.</blockquote>
+          <footer><strong>Katharina M.</strong>Google-Bewertung</footer>
+        </article>
+        <article class="review reveal reveal--d1">
+          <p class="review__stars" aria-label="5 von 5 Sternen">★★★★★</p>
+          <blockquote>Ich war jahrelang Barbershop-Hopper. Seit zwei Jahren gehe ich nur noch hierher: präziser Schnitt, Bart sitzt, und der Termin ist pünktlich. Punkt.</blockquote>
+          <footer><strong>Stefan R.</strong>Google-Bewertung</footer>
+        </article>
+        <article class="review reveal reveal--d2">
+          <p class="review__stars" aria-label="5 von 5 Sternen">★★★★★</p>
+          <blockquote>Braut-Styling um 7 Uhr früh, inklusive Probetermin und Notfall-Haarspray für die Trauzeugin. Die Frisur hat bis 3 Uhr nachts gehalten. Danke!</blockquote>
+          <footer><strong>Miriam T.</strong>Google-Bewertung</footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ KONTAKT ═══ -->
+  <section class="section contact" id="kontakt">
+    <div class="wrap contact__grid">
+      <div class="reveal">
+        <p class="eyebrow">Kontakt &amp; Termin</p>
+        <h2>Schauen Sie <em>vorbei.</em></h2>
+
+        <div class="contact__item">
+          <p class="contact__lbl">Adresse</p>
+          <!-- ANPASSEN: Adresse (Anzeige + Maps-Link) -->
+          <p class="contact__val">Kreuzgasse 83<br>1180 Wien</p>
+          <p class="contact__sub"><a href="https://maps.google.com/?q=Kreuzgasse+83,+1180+Wien" target="_blank" rel="noopener">Route in Google Maps öffnen</a> · Linien 40/41: Aumannplatz</p>
+        </div>
+
+        <div class="contact__item">
+          <p class="contact__lbl">Termin</p>
+          <!-- ANPASSEN: Telefon (tel:-Link + Anzeigetext) -->
+          <p class="contact__val"><a href="mailto:office@haarmacherei.at">Termin per E-Mail</a></p>
+          <p class="contact__sub">Terminwünsche nehmen wir am liebsten per E-Mail entgegen – Antwort binnen eines Werktags.</p>
+        </div>
+
+        <div class="contact__item">
+          <p class="contact__lbl">E-Mail</p>
+          <!-- ANPASSEN: E-Mail (mailto-Link + Anzeigetext) -->
+          <p class="contact__val"><a href="mailto:office@haarmacherei.at">office@haarmacherei.at</a></p>
+          <p class="contact__sub">Terminwünsche per E-Mail beantworten wir innerhalb eines Werktags.</p>
+        </div>
+      </div>
+
+      <div class="hours-card reveal reveal--d1">
+        <h3>Öffnungszeiten</h3>
+        <!-- ANPASSEN: Öffnungszeiten -->
+        <table class="hours">
+          <tbody>
+            <tr class="closed"><th scope="row">Montag</th><td>geschlossen</td></tr>
+            <tr><th scope="row">Dienstag</th><td>9:00 – 19:00</td></tr>
+            <tr><th scope="row">Mittwoch</th><td>9:00 – 19:00</td></tr>
+            <tr><th scope="row">Donnerstag</th><td>9:00 – 19:00</td></tr>
+            <tr><th scope="row">Freitag</th><td>9:00 – 19:00</td></tr>
+            <tr><th scope="row">Samstag</th><td>9:00 – 15:00</td></tr>
+            <tr class="closed"><th scope="row">Sonntag</th><td>geschlossen</td></tr>
+          </tbody>
+        </table>
+        <!-- ANPASSEN: Telefon-Link -->
+        <a class="btn btn--light" href="mailto:office@haarmacherei.at">Jetzt Termin buchen</a>
+        <p class="note">Termine nur nach Vereinbarung – auch außerhalb der Öffnungszeiten möglich.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <a class="brand" href="#top" aria-label="Salon Haarmacherei – nach oben">
+        <span class="brand__pre">Salon</span><span class="brand__name">Haarmacherei</span>
+      </a>
+      <nav class="footer__links" aria-label="Fußzeile">
+        <a href="#leistungen">Leistungen</a>
+        <a href="#film">Salonfilm</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#salon">Der Salon</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+    <div class="footer__meta">
+      <!-- ANPASSEN: Adresse, Telefon, E-Mail -->
+      <span>Kreuzgasse 83, 1180 Wien</span>
+      <span><a href="mailto:office@haarmacherei.at">Termin per E-Mail</a></span>
+      <span><a href="mailto:office@haarmacherei.at">office@haarmacherei.at</a></span>
+      <span>© <span id="year">2026</span> Salon Haarmacherei</span>
+      <span>Demo-Website · Beispielbilder von Unsplash – werden durch echte Salonfotos ersetzt.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Header: Schatten + sanftes Schrumpfen beim Scrollen */
+  var header = document.getElementById("header");
+  var onScroll = function(){
+    header.classList.toggle("is-scrolled", window.scrollY > 10);
+  };
+  window.addEventListener("scroll", onScroll, { passive:true });
+  onScroll();
+
+  /* Mobile Navigation */
+  var toggle = document.getElementById("navToggle");
+  var nav = document.getElementById("nav");
+  toggle.addEventListener("click", function(){
+    var open = nav.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+    document.body.style.overflow = open ? "hidden" : "";
+  });
+  nav.addEventListener("click", function(e){
+    if (e.target.closest("a")) {
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    }
+  });
+
+  /* Scroll-Reveal – respektiert prefers-reduced-motion */
+  var reveals = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    reveals.forEach(function(el){ el.classList.add("is-in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold:.12, rootMargin:"0px 0px -8% 0px" });
+    reveals.forEach(function(el){ io.observe(el); });
+  }
+
+  /* Salonfilm: Play/Pause nur, wenn eine Videoquelle eingetragen ist.
+     Ohne Quelle bleibt das Poster mit Platzhalter-Hinweis stehen. */
+  var video = document.getElementById("salonVideo");
+  var playBtn = document.getElementById("filmPlay");
+  var badge = document.getElementById("filmBadge");
+  var hasSource = !!(video.querySelector("source") || video.getAttribute("src"));
+  if (hasSource) {
+    badge.hidden = true;
+    playBtn.hidden = false;
+    playBtn.addEventListener("click", function(){
+      if (video.paused) { video.play(); } else { video.pause(); }
+    });
+    video.addEventListener("play", function(){
+      playBtn.classList.add("is-playing");
+      playBtn.setAttribute("aria-label", "Salonfilm pausieren");
+    });
+    video.addEventListener("pause", function(){
+      playBtn.classList.remove("is-playing");
+      playBtn.setAttribute("aria-label", "Salonfilm abspielen");
+    });
+  }
+
+  /* Jahr im Footer */
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
